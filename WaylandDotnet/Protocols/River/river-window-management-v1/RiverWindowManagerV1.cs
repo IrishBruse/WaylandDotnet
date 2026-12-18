@@ -270,6 +270,10 @@ public sealed partial class RiverWindowManagerV1 : WaylandObject, IWaylandObject
     ///
     /// This event indicates that the session has been locked.
     ///
+    /// No window is focused while the session is locked. When the session is
+    /// unlocked (See session_unlocked) the window manager should restore focus
+    /// with e.g. the river_seat_v1.focus_window request.
+    ///
     /// The window manager may wish to restrict which key bindings are available
     /// while locked or otherwise use this information.
     ///
@@ -291,6 +295,10 @@ public sealed partial class RiverWindowManagerV1 : WaylandObject, IWaylandObject
     /// <para>
     ///
     /// This event indicates that the session has been locked.
+    ///
+    /// No window is focused while the session is locked. When the session is
+    /// unlocked (See session_unlocked) the window manager should restore focus
+    /// with e.g. the river_seat_v1.focus_window request.
     ///
     /// The window manager may wish to restrict which key bindings are available
     /// while locked or otherwise use this information.
@@ -325,6 +333,10 @@ public sealed partial class RiverWindowManagerV1 : WaylandObject, IWaylandObject
     ///
     /// This event indicates that the session has been unlocked.
     ///
+    /// No window is given focus while the session is locked. In response to
+    /// this event, the window manager should restore focus with e.g. the
+    /// river_seat_v1.focus_window request.
+    ///
     /// This event will be followed by a manage_start event after all other new
     /// state has been sent by the server.
     /// 
@@ -339,6 +351,10 @@ public sealed partial class RiverWindowManagerV1 : WaylandObject, IWaylandObject
     /// <para>
     ///
     /// This event indicates that the session has been unlocked.
+    ///
+    /// No window is given focus while the session is locked. In response to
+    /// this event, the window manager should restore focus with e.g. the
+    /// river_seat_v1.focus_window request.
     ///
     /// This event will be followed by a manage_start event after all other new
     /// state has been sent by the server.
